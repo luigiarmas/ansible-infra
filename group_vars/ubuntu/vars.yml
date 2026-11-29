@@ -6,3 +6,5 @@ paquetes_base:
   - curl
 
 ansible_become_password: "{{ vault_become_password }}"
+# Rol cis_hardening (repo ubuntu-server-hardening): en el laboratorio sí se instalan las actualizaciones
+cis_hardening_apt_upgrade: true
