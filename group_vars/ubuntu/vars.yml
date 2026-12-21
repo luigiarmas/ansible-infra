@@ -8,3 +8,6 @@ paquetes_base:
 ansible_become_password: "{{ vault_become_password }}"
 # Rol cis_hardening (repo ubuntu-server-hardening): en el laboratorio sí se instalan las actualizaciones
 cis_hardening_apt_upgrade: true
+
+# Rol cis_hardening, CIS 1.4.1: hash PBKDF2 de la contraseña de GRUB (valor real en vault.yml)
+cis_hardening_grub_password_hash: "{{ vault_grub_password_hash }}"
