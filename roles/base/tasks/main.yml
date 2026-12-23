@@ -22,3 +22,27 @@
     group: root
     mode: "0750"
   loop: "{{ base_directorios_lab }}"
+
+- name: Directorio de configuración adicional de logind
+  ansible.builtin.file:
+    path: /etc/systemd/logind.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: base_lid_switch_ignore | bool
+
+- name: Logind ignora la tapa (portátil usado como servidor)
+  ansible.builtin.copy:
+    dest: /etc/systemd/logind.conf.d/10-lid-ignore.conf
+    content: |
+      # Gestionado por Ansible (rol base, group_vars/laptops)
+      [Login]
+      HandleLidSwitch=ignore
+      HandleLidSwitchExternalPower=ignore
+      HandleLidSwitchDocked=ignore
+    owner: root
+    group: root
+    mode: "0644"
+  when: base_lid_switch_ignore | bool
+  notify: Reiniciar systemd-logind

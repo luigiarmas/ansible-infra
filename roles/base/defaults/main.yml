@@ -4,3 +4,6 @@ base_directorios_lab:
   - logs
   - scripts
   - respaldos
+
+# Solo los portátiles usados como servidor lo activan (group_vars/laptops)
+base_lid_switch_ignore: false

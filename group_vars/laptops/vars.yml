@@ -1,0 +1,3 @@
+---
+# Equipos portátiles usados como servidor: no se suspenden al cerrar la tapa (rol base)
+base_lid_switch_ignore: true
