@@ -11,3 +11,10 @@ cis_hardening_apt_upgrade: true
 
 # Rol cis_hardening, CIS 1.4.1: hash PBKDF2 de la contraseña de GRUB (valor real en vault.yml)
 cis_hardening_grub_password_hash: "{{ vault_grub_password_hash }}"
+
+# Rol cis_hardening, CIS 1.1.2.x: además de /tmp (L1), la Dell adopta /var, /var/log y /var/log/audit (L2: Docker y continuidad de la auditoría)
+cis_hardening_separate_partitions:
+  - /tmp
+  - /var
+  - /var/log
+  - /var/log/audit
